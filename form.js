@@ -1,6 +1,5 @@
 //Full Name Validation
 let fullName = prompt("Enter the Full Name");
-console.log(validateFullname(fullName));
 
 function validateFullname(fullName) {
   if (fullName === "" || fullName.split(/\s+/).length < 2) {
@@ -9,12 +8,11 @@ function validateFullname(fullName) {
     return "This is Valid";
   }
 }
+alert(validateFullname(fullName));
 
-// Email validation
+// Email validation with Patterns
 let email = prompt("Please Enter the email address");
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-console.log(validateEmail(email));
 
 function validateEmail(email) {
   if (!emailPattern.test(email)) {
@@ -23,10 +21,10 @@ function validateEmail(email) {
     return "Email format is correct";
   }
 }
+alert(validateEmail(email));
 
-//Password Validation with passwordRegex
+//Password Validation
 let password = prompt("Enter your password");
-console.log(validatePasswordFormat(password));
 function validatePasswordFormat(password) {
   const passwordRegex =
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/;
@@ -38,9 +36,11 @@ function validatePasswordFormat(password) {
   }
 }
 
+alert(validatePasswordFormat(password));
+
+
 // Confirm password
 let confirmPassword = prompt("Confirm Password");
-console.log(cPassword(confirmPassword));
 function cPassword(confirmPassword) {
   if (password !== confirmPassword) {
     return "Passwords do not match.";
@@ -48,12 +48,10 @@ function cPassword(confirmPassword) {
     return "Correct Password";
   }
 }
+alert(cPassword(confirmPassword));
 
 // Age validation
-
 let age = prompt("Enter your age");
-console.log(ageValidation(age));
-
 function ageValidation(age) {
   if (isNaN(age) || age < 18) {
     return "You must be at least 18 years old.";
@@ -61,10 +59,5 @@ function ageValidation(age) {
     return "Age is valid";
   }
 }
+alert(ageValidation(age));
 
-// Final check
-/* if (isValid) {
-      alert("Submission successful!");
-      // this.submit(); // Uncomment to allow actual form submission
-    }
-  }); */
